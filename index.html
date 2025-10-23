@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>When ya jago CTF</title>
+    <style>
+        :root {
+            --primary: #00fff0;
+            --bg-dark: #050505;
+            --text-light: #fff;
+            --text-muted: #aaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: radial-gradient(circle at top, #0a0a0a, #000);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* === ANIMATED BACKGROUND === */
+        canvas#particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            padding: 100px 20px 60px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            animation: fadeIn 2s ease;
+        }
+
+        header h1 {
+            font-size: 3em;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px var(--primary);
+        }
+
+        header p {
+            color: var(--text-muted);
+        }
+
+        .profile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 60px 20px;
+            animation: fadeUp 1.5s ease;
+        }
+
+        .profile img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 30px rgba(0, 255, 240, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .profile img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 240, 0.6);
+        }
+
+        .profile div {
+            max-width: 600px;
+            text-align: justify;
+        }
+
+        .projects {
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            animation: fadeIn 2s ease;
+        }
+
+        .projects h2 {
+            color: var(--primary);
+            margin-bottom: 50px;
+            font-size: 2em;
+            text-shadow: 0 0 15px var(--primary);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .project {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+            animation: fadeUp 1.5s ease;
+        }
+
+        .project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 255, 240, 0.4);
+        }
+
+        .project img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project:hover img {
+            transform: scale(1.1);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: #fff;
+            padding: 15px;
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            .profile {
+                text-align: center;
+            }
+
+            .profile img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .projects h2 {
+                font-size: 1.6em;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* shimmer text */
+        .shimmer {
+            background: linear-gradient(90deg, rgba(0, 255, 240, 0.1), rgba(255, 255, 255, 0.6), rgba(0, 255, 240, 0.1));
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+
+    <header>
+        <h1 class="shimmer">Whispers of the Void</h1>
+        <p>by mhrdka</p>
+    </header>
+
+    <section class="profile">
+        <!-- UBAH DI SINI -->
+        <img src="pasfoto.jpeg" alt="Foto Mahardika Alif" />
+        <div>
+            <h2>Tentang Saya</h2>
+            <p>
+                Saya Mahardika Alif Nur Rachman, siswa SMKN 1 Cerme Gresik, jurusan Teknik Komputer dan Jaringan.
+                Dunia digital bagi saya bukan sekadar jaringan data, tapi ruang untuk menulis cerita dan menyalakan ide.
+                Di antara cahaya layar dan kesunyian malam, saya belajar menangkap momen — potongan waktu yang hidup di
+                antara rasa dan piksel.
+
+                Website ini bukan sekadar halaman web,
+                tapi arsip dari perjalanan, tempat di mana realita bertemu imajinasi,
+                dan kenangan berubah menjadi cahaya yang abadi.
+            </p>
+        </div>
+    </section>
+
+    <section class="projects">
+        <h2>Echoes Beneath the Code</h2>
+        <div class="project-grid">
+            <!-- UBAH DI SINI: gambar & caption -->
+            <div class="project"><img src="kominfo.jpeg" alt="">
+                <div class="caption">Jatim Cyber Competition (JCC) bersama tim sudo su- jadi awal perjalanan saya di
+                    dunia CTF.
+                    Dari 150 tim, saya menempati posisi ke-56 — bukan hasil sempurna, tapi cukup untuk membuat saya
+                    percaya bahwa setiap kegagalan membawa langkah menuju pemahaman baru.
+                    Ini bukan akhir, melainkan awal dari banyak malam panjang, baris kode, dan tantangan yang akan saya
+                    taklukkan
+                </div>
+            </div>
+            <div class="project"><img src="yt.jpeg" alt="">
+                <div class="caption">Event running pertama, dan ternyata langsung mencatat personal best.
+                    Awalnya hanya ingin mencoba pengalaman baru tanpa banyak ekspektasi, tapi dari sini saya belajar
+                    satu hal — setiap langkah kecil tetap punya arti besar ketika dijalani dengan niat dan konsistensi.
+                    Momen ini bukan soal seberapa cepat saya berlari, tapi tentang bagaimana menikmati proses, melawan
+                    rasa ragu, dan membuktikan pada diri sendiri bahwa kemajuan sekecil apa pun tetap berarti.</div>
+            </div>
+            <div class="project"><img src="smkn.jpeg" alt="">
+                <div class="caption">Di antara tumpukan kabel dan tugas yang nggak ada habisnya, ada tawa dan cerita
+                    bareng mereka.
+                    Teman-teman satu kelas yang nggak cuma ngerti jaringan, tapi juga ngerti arti kebersamaan.
+                    Nggak selalu kompak, tapi selalu saling dukung — kayak server yang tetep nyala meski kadang error.
+                </div>
+            </div>
+            <div class="project"><img src="ionic.jpeg" alt="">
+                <div class="caption">Lomba CTF Ionic jadi pengalaman kedua saya di dunia keamanan siber bersama tim
+                    “Would You Fall In Love With Me Again”.
+                    Saya berada di peringkat 65 dari 80 tim — bukan karena tak mampu, tapi karena ada hal lain yang
+                    lebih penting.
+                    Tapi dari situ saya belajar: hidup juga seperti CTF,
+                    kadang timeout, kadang stuck,
+                    tapi selama nggak nyerah, kamu masih dalam permainan.</div>
+            </div>
+            <div class="project"><img src="byngan.jpeg" alt="">
+                <div class="caption">Pendakian pertama yang akhirnya terlaksana.
+                    Bukan sekadar perjalanan menaklukkan ketinggian, tapi juga proses mengenal diri sendiri — tentang
+                    sabar, langkah pelan yang konsisten, dan rasa syukur setiap kali menoleh ke belakang melihat sejauh
+                    apa sudah berjalan.
+                    Ternyata puncak bukan tujuan utama, melainkan bonus dari perjalanan panjang yang penuh cerita dan
+                    pembelajaran.
+                    Dan dari sini saya sadar, terkadang yang paling indah justru ada di setiap langkah kecil menuju
+                    atas.</div>
+            </div>
+            <div class="project"><img src="uisi.jpeg" alt="">
+                <div class="caption">Kesempatan berharga bisa menjadi perwakilan sekolah dalam kegiatan kuliah tamu di
+                    Universitas Semen Gresik.
+                    Topik yang dibahas kali ini mengenai Sistem Informasi — bidang yang semakin penting di era digital
+                    saat ini.
+                    Banyak wawasan baru yang saya dapatkan, mulai dari bagaimana teknologi mengubah cara kerja
+                    organisasi, hingga pentingnya peran data dalam pengambilan keputusan.
+                    Pengalaman ini bukan hanya menambah pengetahuan, tapi juga membuka pandangan lebih luas tentang
+                    dunia teknologi dan masa depan yang ingin saya capai.</div>
+            </div>
+            <div class="project"><img src="hbd.jpeg" alt="">
+                <div class="caption">Merayakan ulang tahun di puncak Gunung Penanggungan, tepat di hari kemerdekaan 17
+                    Agustus — sebuah momen yang sulit dilupakan.
+                    Ada rasa lelah yang terbayar lunas oleh pemandangan, udara dingin yang terasa hangat karena
+                    kebersamaan, dan refleksi tentang arti “merdeka” dalam diri sendiri.
+                    Bagi saya, pendakian kali ini bukan sekadar perjalanan fisik, tapi juga simbol perjalanan hidup —
+                    bagaimana setiap langkah membawa pelajaran, dan setiap puncak mengingatkan untuk tetap rendah hati.
+                    Ulang tahun kali ini terasa berbeda, lebih bermakna, dan penuh rasa syukur.</div>
+            </div>
+            <div class="project"><img src="kenjeran.jpeg" alt="">
+                <div class="caption">Pengalaman PKL di bidang ISP benar-benar jadi cerita tersendiri.
+                    Setiap hari belajar hal baru — dari instalasi jaringan, setting perangkat, sampai menghadapi kondisi
+                    lapangan yang kadang bikin keringetan bukan main.
+                    Panasnya terik mungkin melelahkan, tapi justru di situlah letak pembelajarannya: tentang tanggung
+                    jawab, ketahanan, dan bagaimana kerja lapangan tak sekadar teori.
+                    Dari sini saya belajar bahwa dunia jaringan bukan hanya soal kabel dan sinyal, tapi juga soal mental
+                    dan semangat yang kuat.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 MHRDKAALFNR — Catatan perjalanan di antara layar, cahaya, dan waktu.</p>
+        <p>Terima kasih sudah berkunjung ke ruang kecil di sudut dunia digital ini.</p>
+    </footer>
+
+    <!-- === AUDIO === -->
+    <!-- UBAH DI SINI: ganti nama file lagu -->
+    <audio id="bg-music" src="Billie Eilish - BIRDS OF A FEATHER (Official Music Video).mp3" preload="auto"
+        loop></audio>
+
+    <script>
+        // ==== PARTICLE BACKGROUND ====
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let w, h, particles = [];
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < 80; i++) {
+            particles.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 2 + 1,
+                d: Math.random() * 1,
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "rgba(0,255,240,0.6)";
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            move();
+        }
+
+        function move() {
+            particles.forEach(p => {
+                p.y += p.d;
+                if (p.y > h) {
+                    p.y = 0;
+                    p.x = Math.random() * w;
+                }
+            });
+        }
+
+        function animate() {
+            draw();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ==== MUSIC AUTO PLAY ====
+        const audio = document.getElementById("bg-music");
+
+        function startMusic() {
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                    const btn = document.createElement('button');
+                    btn.innerText = "Putar Musik 🎧";
+                    Object.assign(btn.style, {
+                        position: 'fixed',
+                        bottom: '20px',
+                        right: '20px',
+                        background: 'linear-gradient(135deg, #00fff0, #00c3ff)',
+                        color: '#000',
+                        border: 'none',
+                        padding: '10px 20px',
+                        borderRadius: '12px',
+                        cursor: 'pointer',
+                        fontSize: '16px',
+                        boxShadow: '0 0 20px rgba(0,255,240,0.6)',
+                        zIndex: 99
+                    });
+                    btn.onclick = () => { audio.play(); btn.remove(); };
+                    document.body.appendChild(btn);
+                });
+            }
+        }
+
+        window.addEventListener("load", startMusic);
+        document.body.addEventListener("click", () => {
+            if (audio.paused) audio.play();
+        }, { once: true });
+
+        // ==== FITUR BACA SELENGKAPNYA DENGAN BACKGROUND ====
+        const openCaptions = new Set(); // menyimpan caption yang terbuka
+
+        document.querySelectorAll(".caption").forEach(caption => {
+            const text = caption.innerHTML.trim();
+            const limit = 150;
+
+            // styling background tipis dan mewah
+            caption.style.background = "rgba(0, 255, 240, 0.05)";
+            caption.style.padding = "12px 16px";
+            caption.style.borderRadius = "12px";
+            caption.style.backdropFilter = "blur(6px)";
+            caption.style.display = "inline-block";
+            caption.style.transition = "all 0.3s ease";
+            caption.style.border = "1px solid rgba(0,255,240,0.2)";
+            caption.style.boxShadow = "0 4px 20px rgba(0,255,240,0.15)";
+
+            if (text.length <= limit) return;
+
+            const shortText = text.slice(0, limit) + "... ";
+            const fullText = text;
+
+            caption.innerHTML = shortText;
+
+            const more = document.createElement("span");
+            more.textContent = "baca selengkapnya";
+            more.style.color = "#00fff0";
+            more.style.cursor = "pointer";
+            more.style.fontWeight = "600";
+            caption.appendChild(more);
+
+            let expanded = false;
+
+            more.addEventListener("click", () => {
+                // tutup semua caption lain yang terbuka
+                openCaptions.forEach(openCaption => {
+                    if (openCaption !== caption) {
+                        const origText = openCaption.getAttribute('data-short') || openCaption.innerHTML;
+                        openCaption.innerHTML = origText;
+                        openCaption.style.background = "rgba(0, 255, 240, 0.05)";
+                        openCaptions.delete(openCaption);
+                    }
+                });
+
+                expanded = !expanded;
+                caption.innerHTML = expanded
+                    ? fullText + ' <span style="color:#00fff0;cursor:pointer;font-weight:600;">tutup</span>'
+                    : shortText + ' <span style="color:#00fff0;cursor:pointer;font-weight:600;">baca selengkapnya</span>';
+
+                caption.style.background = expanded
+                    ? "rgba(0, 255, 240, 0.08)"
+                    : "rgba(0, 255, 240, 0.05)";
+
+                // simpan original short text agar bisa ditutup otomatis
+                if (!caption.hasAttribute('data-short')) caption.setAttribute('data-short', shortText + ' <span style="color:#00fff0;cursor:pointer;font-weight:600;">baca selengkapnya</span>');
+
+                if (expanded) openCaptions.add(caption); else openCaptions.delete(caption);
+
+                // re-attach event listener ke teks baru
+                caption.querySelector("span").addEventListener("click", () => more.click());
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>
